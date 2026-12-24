@@ -1,19 +1,19 @@
-# EFT: Arquitectura Cloud de 3 Capas en AWS
+# Arquitectura de 3 capas en AWS
 
-Este repositorio contiene la documentación técnica y los scripts de inicialización para el diseño e implementación de un sitio web sobre una arquitectura de 3 capas, desplegada en el Sandbox de AWS Academy.
+Evaluación final transversal (EFT) de Duoc UC. Un sitio web desplegado en una arquitectura de 3 capas en el Sandbox de AWS Academy.
 
-## Arquitectura Desplegada
+## Arquitectura
 
-La solución tecnológica se basa en los modelos de provisión IaaS y PaaS, estructurada de la siguiente manera:
-- **Capa Web (Pública):** Application Load Balancer (ALB) y clúster de instancias EC2 administradas por un Auto Scaling Group.
-- **Capa de Datos (Privada):** Base de datos Amazon RDS (MySQL) en configuración Multi-AZ (limitado a Free Tier por restricciones de IAM en el entorno educativo).
-- **Almacenamiento Global:** Amazon S3 para recursos estáticos.
+- **Capa web (pública):** Application Load Balancer y un grupo de instancias EC2 con Auto Scaling.
+- **Capa de datos (privada):** Amazon RDS con MySQL. Estaba pensada en Multi-AZ, pero quedó en Free Tier por los permisos del entorno educativo.
+- **Archivos estáticos:** Amazon S3.
 
-![Diagrama de Arquitectura](Arquitectura_AWS.jpg)
+![Diagrama de arquitectura](Arquitectura_AWS.jpg)
 
-## Archivos del Proyecto
+## Archivos
 
-- `user_data.sh`: Script de inicialización (Bootstrap) inyectado en el Launch Template de las instancias EC2 para automatizar la instalación del servidor web Apache, la recuperación de metadatos (Zona de Disponibilidad) y el consumo de recursos estáticos desde S3.
+- `user_data.sh`: script que corre al iniciar cada EC2 (va en el Launch Template). Instala Apache, lee la zona de disponibilidad de la instancia y arma una página que carga una imagen desde S3. Así se ve qué instancia responde y que el balanceador reparte el tráfico.
 
-## Demostración
-*(El sistema funcional se despliega temporalmente mediante el DNS público del Load Balancer durante la evaluación).*
+## Demo
+
+El sitio solo estuvo arriba durante la evaluación, en el DNS público del balanceador.
